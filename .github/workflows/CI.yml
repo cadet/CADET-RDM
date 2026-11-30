@@ -40,11 +40,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install Git LFS
-        if: runner.os == 'Linux' || runner.os == 'macOS'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y git-lfs
-          git lfs install
+
+      - name: Set up Git LFS
+        if: runner.os == 'Linux' || runner.os == 'macOS'
+        run: git lfs install
 
       - name: Configure Git  # This is required for the test suite, which checks git credentials
         run: |
