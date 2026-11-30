@@ -18,7 +18,7 @@ jobs:
 
     defaults:
       run:
-        shell: bash -l {0}
+        shell: bash {0}
 
     strategy:
       matrix:
@@ -50,11 +50,6 @@ jobs:
         run: |
           git config --global user.email "you@example.com"
           git config --global user.name "Your Name"
-
-      - name: Set up Virtual Environment
-        run: |
-          python -m venv ../testing
-          ${{ runner.os == 'Windows' && 'source ../testing/Scripts/activate' || 'source ../testing/bin/activate' }}
 
       - name: Install Dependencies
         run: |
